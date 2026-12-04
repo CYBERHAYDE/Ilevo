@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ilevo – Know Before You Rent</title>
+<meta name="description" content="Rental listings in Lagos with every disclosed fee added up before you commit.">
+<style>
+:root{--bg:#ffffff;--surface:#f7f7f5;--ink:#1d2623;--mute:#56625d;--line:#e2e0d8;--brand:#17523f;--brand-ink:#fff;--warn:#9a4a12;--warn-bg:#f9e6d2;--ok-bg:#dcebe3;--rev-bg:#e8e4f0;--focus:#0b57d0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root[data-theme="dark-off"]{--bg:#14191a;--surface:#1c2324;--ink:#ece8de;--mute:#a4aea8;--line:#35403f;--brand:#6fc3a0;--brand-ink:#0c1a15;--warn:#f0b27a;--warn-bg:#3b2a1a;--ok-bg:#1f3a30;--rev-bg:#2b2840;--focus:#8ab4f8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14191a;--surface:#1c2324;--ink:#ece8de;--mute:#a4aea8;--line:#35403f;--brand:#6fc3a0;--brand-ink:#0c1a15;--warn:#f0b27a;--warn-bg:#3b2a1a;--ok-bg:#1f3a30;--rev-bg:#2b2840;--focus:#8ab4f8;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;line-height:1.15;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);max-width:15ch}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.1rem}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--brand);color:var(--brand-ink);padding:.6rem 1rem;z-index:50}
+.skip:focus{top:.5rem}
+header.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.logo{font:700 1.5rem Georgia,serif;text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .7rem;color:var(--ink);text-decoration:none;border-radius:.4rem}
+nav a:hover{background:var(--line)}
+button,.btn{font:inherit;min-height:44px;padding:.5rem 1rem;border-radius:.45rem;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--line)}
+button[disabled]{opacity:.5;cursor:not-allowed}
+.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.primary:hover{background:var(--brand);filter:brightness(1.1)}
+.hero{display:grid;gap:2.5rem;padding:3rem 0 2.5rem;grid-template-columns:1.2fr .8fr;align-items:start}
+.lede{font-size:1.15rem;color:var(--mute);max-width:36rem}
+.receipt{background:var(--surface);border:1px solid var(--line);padding:1.2rem 1.3rem;font-variant-numeric:tabular-nums;transform:rotate(1deg);box-shadow:3px 3px 0 var(--line)}
+.receipt h2{font-size:1.05rem}
+.receipt dl{margin:0}
+.receipt .r{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;border-bottom:1px dotted var(--line)}
+.receipt .r.tot{border:0;border-top:2px solid var(--ink);margin-top:.4rem;font-weight:700;font-size:1.1rem}
+.receipt small{color:var(--mute)}
+form.search{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;margin-top:1.5rem}
+label,.lbl{display:block;font-size:.9rem;font-weight:600;margin-bottom:.25rem}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--mute);border-radius:.4rem;min-height:44px;padding:.45rem .6rem;width:100%}
+.f{flex:1 1 9rem;min-width:0}
+.hint{font-size:.85rem;color:var(--mute);margin:.25rem 0 0}
+.err{color:var(--warn);font-size:.88rem;margin:.25rem 0 0;font-weight:600}
+input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--warn);border-width:2px}
+section{padding:2.5rem 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.note{background:var(--surface);border-left:4px solid var(--brand);padding:.6rem .9rem;font-size:.92rem;margin-bottom:1.2rem}
+ul.list{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:1fr auto;gap:.5rem 1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.row h3{margin:0 0 .2rem}
+.meta{color:var(--mute);font-size:.92rem}
+.price{text-align:right;font-variant-numeric:tabular-nums}
+.price strong{display:block;font:700 1.45rem Georgia,serif}
+.price span{font-size:.85rem;color:var(--mute)}
+.acts{grid-column:1/-1;display:flex;gap:.5rem;flex-wrap:wrap}
+.acts button{min-height:44px}
+.tag{display:inline-block;font-size:.82rem;padding:.12rem .5rem;border-radius:.3rem;background:var(--ok-bg);margin-right:.35rem}
+.tag.w{background:var(--warn-bg);color:var(--warn)}
+.tag.u{background:var(--rev-bg)}
+.skel{height:5.5rem;background:linear-gradient(90deg,var(--line),var(--surface),var(--line));background-size:200% 100%;animation:sk 1.1s linear infinite;margin-bottom:.6rem;border-radius:.3rem}
+@keyframes sk{to{background-position:-200% 0}}
+.empty{padding:2rem 0;max-width:32rem}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;max-width:44rem}
+ol.steps li{counter-increment:s;padding:0 0 1.1rem 3rem;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:2.1rem;height:2.1rem;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1.3fr;gap:2.5rem;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:.2rem 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+dialog{border:1px solid var(--ink);background:var(--bg);color:var(--ink);max-width:min(40rem,94vw);width:100%;max-height:90vh;padding:0;border-radius:.5rem}
+dialog::backdrop{background:rgba(10,15,13,.6)}
+.dh{display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:1rem 1.2rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.dh h2{margin:0;font-size:1.3rem}
+.db{padding:1rem 1.2rem 1.3rem}
+.tray{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:.6rem 1.1rem calc(.6rem + env(safe-area-inset-bottom,0px));display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;z-index:5}
+.tray button{color:var(--bg);border-color:var(--bg)}
+.tray .primary{color:var(--brand-ink)}
+.toast{position:fixed;left:50%;bottom:4.5rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:.4rem;max-width:90vw;z-index:60}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);font-size:.92rem}
+[hidden]{display:none!important}
+@media (max-width:760px){.hero,.two{grid-template-columns:1fr;gap:1.5rem}.receipt{transform:none}.row{grid-template-columns:1fr}.price{text-align:left}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skel{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#homes">Skip to listings</a>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="#top">Ilevo</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#homes">Homes</a></li><li><a href="#how">How it works</a></li><li><a href="#checks">Verification</a></li><li><a href="#safety">Safety</a></li><li><a href="#faq">FAQ</a></li>
+  </ul></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>Find a home without the hidden surprises.</h1>
+    <p class="lede">Every listing on Ilevo shows rent plus each fee the agent has disclosed, added up. If a fee is missing, we say so.</p>
+    <form class="search" id="sf" role="search" aria-label="Search homes">
+      <div class="f"><label for="q-area">Area</label><select id="q-area"><option value="">Any area</option></select></div>
+      <div class="f"><label for="q-type">Property type</label><select id="q-type"><option value="">Any type</option><option>Flat</option><option>Duplex</option><option>Self-contain</option><option>Bungalow</option></select></div>
+      <div class="f"><label for="q-max">Max total cost (₦)</label><input id="q-max" inputmode="numeric" placeholder="e.g. 2000000" aria-describedby="q-max-h"><p class="hint" id="q-max-h">Compared against rent plus disclosed fees.</p></div>
+      <button class="primary" type="submit">Show homes</button>
+    </form>
+  </div>
+  <aside class="receipt" aria-label="Example cost breakdown">
+    <h2>What a breakdown looks like</h2>
+    <dl>
+      <div class="r"><dt>Rent, one year</dt><dd>₦900,000</dd></div>
+      <div class="r"><dt>Agency fee</dt><dd>₦90,000</dd></div>
+      <div class="r"><dt>Legal fee</dt><dd>₦90,000</dd></div>
+      <div class="r"><dt>Caution fee</dt><dd>₦100,000</dd></div>
+      <div class="r"><dt>Development fee</dt><dd><small>not disclosed</small></dd></div>
+      <div class="r tot"><dt>Disclosed so far</dt><dd>₦1,180,000</dd></div>
+    </dl>
+    <p class="hint">Illustration only.</p>
+  </aside>
+</div>
+
+<section id="homes"><div class="wrap">
+  <div class="head">
+    <h2>Homes in Lagos</h2>
+    <div style="min-width:12rem"><label for="sort">Sort by</label>
+      <select id="sort"><option value="total">Lowest total cost</option><option value="upd">Recently updated</option><option value="rent">Lowest rent</option></select></div>
+  </div>
+  <p class="note">These are sample listings for demonstration. Names, prices and verification states are made up.</p>
+  <p id="count" class="meta" aria-live="polite"></p>
+  <div id="results"></div>
+</div></section>
+
+<section id="how"><div class="wrap two">
+  <div><h2>How it works</h2><p class="meta">Built around one question: does this help a renter decide more safely?</p></div>
+  <ol class="steps">
+    <li><strong>Search and see the total.</strong> Rent and every disclosed fee are added up, with the date they were last changed.</li>
+    <li><strong>Read what was checked.</strong> Verification badges name the specific review, not a general “trusted” stamp.</li>
+    <li><strong>Ask for an inspection.</strong> Pick a day and time. Never pay before you have seen the place.</li>
+    <li><strong>Keep the record.</strong> Messages, agreed terms and receipts stay in one place.</li>
+    <li><strong>Report problems.</strong> Add evidence and follow the report through review.</li>
+  </ol>
+</div></section>
+
+<section id="checks"><div class="wrap two">
+  <div><h2>What “verified” means here</h2><p>Each badge describes one check. None of them is a guarantee, and Ilevo does not label anyone a fraudster. Disputes go through review.</p></div>
+  <div class="scroll"><table>
+    <caption class="meta" style="text-align:left;padding-bottom:.4rem">Verification levels</caption>
+    <thead><tr><th scope="col">Badge</th><th scope="col">What it means</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Unverified</th><td>No review has been completed.</td></tr>
+      <tr><th scope="row">Identity submitted</th><td>Identity details were sent in. Not yet reviewed.</td></tr>
+      <tr><th scope="row">Identity verified</th><td>Submitted identity details were reviewed by Ilevo.</td></tr>
+      <tr><th scope="row">Business verified</th><td>Business details were reviewed, where they apply.</td></tr>
+      <tr><th scope="row">Property verified</th><td>Property details were compared against our checklist.</td></tr>
+      <tr><th scope="row">Inspected</th><td>An inspection record exists for the property.</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section id="safety"><div class="wrap two">
+  <div><h2>Something looks wrong?</h2><p>Report a fake listing, a changed fee, pressure to pay or a request for money before an inspection. Attach screenshots or receipts if you have them.</p>
+    <button class="primary" id="open-report">Make a report</button></div>
+  <div><h3>Report progress</h3><p class="meta">Every report moves through the same stages, and you can see where yours is.</p>
+    <p>Submitted → Received → Under investigation → Information requested → Reported party response → Outcome</p>
+    <p class="meta">Outcomes: resolved, dismissed, insufficient evidence, listing removed, account suspended, or escalated.</p></div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:48rem">
+  <h2>Questions</h2>
+  <details><summary>Does Ilevo hold my money?</summary><p>No. Ilevo does not take payments or hold deposits. Payment records are for your own reference only.</p></details>
+  <details><summary>What if a fee is not listed?</summary><p>It is marked “not disclosed.” Ask the agent for it in writing before you pay anything. The total shown only counts fees that were disclosed.</p></details>
+  <details><summary>Does a badge mean a listing is safe?</summary><p>No. A badge tells you which check was done. Read the list of checked and unchecked items, and still inspect in person.</p></details>
+  <details><summary>Is a high fee illegal?</summary><p>We do not make that call on our own. Reports about fees are reviewed and handled with proper legal basis.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap"><strong>Ilevo</strong> · Know Before You Rent · Lagos, Nigeria<br>Terms of Service · Privacy Policy · Contact</div></footer>
+
+<div class="tray" id="tray" hidden>
+  <span id="tray-t"></span>
+  <span><button id="tray-clear">Clear</button> <button class="primary" id="tray-go">Compare</button></span>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="dh"><h2 id="dlg-t"></h2><button id="dlg-x" aria-label="Close">Close</button></div><div class="db" id="dlg-b"></div></dialog>
+
+<script>
+(function(){
+var FEES={agency:"Agency fee",legal:"Legal fee",caution:"Caution fee",service:"Service charge",development:"Development fee",agreement:"Agreement fee",inspection:"Inspection fee"};
+var CHK={id:"Identity reviewed",biz:"Business reviewed",prop:"Property checklist",insp:"Inspection on record"};
+var L=[
+{id:1,t:"Two-bedroom flat",area:"Ikorodu",type:"Flat",bd:2,ba:2,rent:900000,f:{agency:90000,legal:90000,caution:100000,service:60000,development:null,agreement:50000,inspection:0},v:{id:1,biz:0,prop:1,insp:0},ag:"Sample agent A",upd:"2026-11-09",h:"Service charge changed from ₦40,000 to ₦60,000 on 9 Nov. Reason given: generator upkeep."},
+{id:2,t:"Self-contain room",area:"Yaba",type:"Self-contain",bd:1,ba:1,rent:650000,f:{agency:65000,legal:65000,caution:0,service:30000,development:0,agreement:30000,inspection:5000},v:{id:1,biz:1,prop:1,insp:1},ag:"Sample agent B",upd:"2026-11-12",h:null},
+{id:3,t:"Three-bedroom duplex",area:"Lekki",type:"Duplex",bd:3,ba:4,rent:4500000,f:{agency:450000,legal:450000,caution:450000,service:600000,development:300000,agreement:"r",inspection:0},v:{id:1,biz:0,prop:0,insp:0},ag:"Sample agent C",upd:"2026-10-28",h:null},
+{id:4,t:"Mini flat",area:"Surulere",type:"Flat",bd:1,ba:1,rent:1200000,f:{agency:120000,legal:null,caution:120000,service:null,development:null,agreement:null,inspection:null},v:{id:0,biz:0,prop:0,insp:0},ag:"Sample agent D",upd:"2026-09-30",h:null},
+{id:5,t:"Two-bedroom bungalow",area:"Ikorodu",type:"Bungalow",bd:2,ba:2,rent:1100000,f:{agency:110000,legal:110000,caution:110000,service:0,development:40000,agreement:55000,inspection:0},v:{id:1,biz:1,prop:1,insp:0},ag:"Sample owner E",upd:"2026-11-14",h:"Agreement fee added on 14 Nov. Reason given: stamp duty cost passed on."},
+{id:6,t:"Three-bedroom flat",area:"Yaba",type:"Flat",bd:3,ba:3,rent:2400000,f:{agency:240000,legal:240000,caution:240000,service:120000,development:0,agreement:80000,inspection:10000},v:{id:1,biz:1,prop:1,insp:1},ag:"Sample agent F",upd:"2026-11-02",h:null}
+];
+var $=function(s){return document.querySelector(s)};
+var N=function(n){return "₦"+n.toLocaleString("en-NG")};
+var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var saved=store.get("ilevo-saved"),cmp=[],reports=0;
+function total(p){var t=p.rent,miss=0,rev=0;for(var k in FEES){var x=p.f[k];if(typeof x==="number")t+=x;else if(x==="r")rev++;else miss++}return{t:t,miss:miss,rev:rev}}
+function level(p){var v=p.v;if(v.prop&&v.id&&v.biz&&v.insp)return"Identity, business, property verified · Inspected";var a=[];if(v.id)a.push("Identity reviewed");if(v.biz)a.push("Business reviewed");if(v.prop)a.push("Property checklist");if(v.insp)a.push("Inspected");return a.length?a.join(" · "):"Unverified"}
+function dt(s){return new Date(s+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function toast(m){var t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.i);toast.i=setTimeout(function(){t.hidden=true},3200)}
+var areas=[];L.forEach(function(p){if(areas.indexOf(p.area)<0)areas.push(p.area)});areas.sort().forEach(function(a){var o=document.createElement("option");o.textContent=a;$("#q-area").appendChild(o)});
+
+function render(){
+  var R=$("#results");R.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';R.setAttribute("aria-busy","true");
+  setTimeout(draw,matchMedia("(prefers-reduced-motion:reduce)").matches?0:350);
+}
+function draw(){
+  var a=$("#q-area").value,ty=$("#q-type").value,mx=parseInt($("#q-max").value.replace(/[^\d]/g,""),10)||0,so=$("#sort").value;
+  var r=L.filter(function(p){return(!a||p.area===a)&&(!ty||p.type===ty)&&(!mx||total(p).t<=mx)});
+  r.sort(function(x,y){return so==="upd"?y.upd.localeCompare(x.upd):so==="rent"?x.rent-y.rent:total(x).t-total(y).t});
+  var R=$("#results");R.removeAttribute("aria-busy");
+  $("#count").textContent=r.length+(r.length===1?" home":" homes")+" shown";
+  if(!r.length){R.innerHTML='<div class="empty"><h3>Nothing matches yet</h3><p>Try a higher budget or a different area. Totals include rent and every fee the agent has disclosed.</p><button id="reset">Clear filters</button></div>';$("#reset").onclick=function(){$("#sf").reset();render()};return}
+  var h='<ul class="list">';
+  r.forEach(function(p){var c=total(p),s=saved.indexOf(p.id)>-1,k=cmp.indexOf(p.id)>-1;
+    h+='<li class="row"><div><h3>'+p.t+', '+p.area+'</h3><div class="meta">'+p.bd+' bed · '+p.ba+' bath · '+p.type+' · fees updated '+dt(p.upd)+'</div><p class="meta" style="margin:.4rem 0 0">'+level(p)+'</p></div>'+
+    '<div class="price"><strong>'+N(c.t)+'</strong><span>rent '+N(p.rent)+' + disclosed fees</span><br>'+(c.miss?'<span class="tag w">'+c.miss+' not disclosed</span>':'')+(c.rev?'<span class="tag u">'+c.rev+' under review</span>':'')+(!c.miss&&!c.rev?'<span class="tag">All fees disclosed</span>':'')+'</div>'+
+    '<div class="acts"><button data-a="view" data-id="'+p.id+'" class="primary">See breakdown</button><button data-a="save" data-id="'+p.id+'" aria-pressed="'+s+'">'+(s?'Saved':'Save')+'<span class="sr" style="position:absolute;left:-999px"> '+p.t+'</span></button><button data-a="cmp" data-id="'+p.id+'" aria-pressed="'+k+'">'+(k?'Remove from compare':'Compare')+'</button></div></li>'});
+  R.innerHTML=h+'</ul>';
+}
+function tray(){var t=$("#tray");t.hidden=!cmp.length;$("#tray-t").textContent=cmp.length+" of 3 selected"+(cmp.length<2?" · pick at least 2":"");$("#tray-go").disabled=cmp.length<2}
+$("#results").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b)return;var id=+b.dataset.id,a=b.dataset.a;
+  if(a==="view")return detail(id);
+  if(a==="save"){var i=saved.indexOf(id);if(i>-1){saved.splice(i,1);toast("Removed from saved")}else{saved.push(id);toast("Saved. Find it later on this device.")}store.set("ilevo-saved",saved);draw()}
+  if(a==="cmp"){var j=cmp.indexOf(id);if(j>-1)cmp.splice(j,1);else if(cmp.length>=3){toast("You can compare up to 3 homes. Remove one first.");return}else cmp.push(id);tray();draw()}
+});
+$("#tray-clear").onclick=function(){cmp=[];tray();draw()};
+$("#tray-go").onclick=compare;
+$("#sf").addEventListener("submit",function(e){e.preventDefault();render();$("#homes").scrollIntoView()});
+$("#sort").onchange=render;
+
+var dlg=$("#dlg");
+function open(title,html){$("#dlg-t").textContent=title;$("#dlg-b").innerHTML=html;if(!dlg.open)dlg.showModal();$("#dlg-b").scrollTop=0}
+$("#dlg-x").onclick=function(){dlg.close()};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+
+function feeRows(p){var h='<div class="scroll"><table><thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Rent</th><td>'+N(p.rent)+'</td></tr>';
+  for(var k in FEES){var x=p.f[k];h+='<tr><th scope="row">'+FEES[k]+'</th><td>'+(typeof x==="number"?(x?N(x):"None charged"):x==="r"?'<span class="tag u">Under review</span>':'<span class="tag w">Not disclosed</span>')+'</td></tr>'}
+  var c=total(p);return h+'<tr><th scope="row">Disclosed total</th><td><strong>'+N(c.t)+'</strong></td></tr></tbody></table></div>'}
+function detail(id){var p=L.filter(function(x){return x.id===id})[0],c=total(p),h='';
+  h+='<p class="meta">'+p.bd+' bed · '+p.ba+' bath · '+p.type+' · listed by '+p.ag+'<br>Fees last updated '+dt(p.upd)+'</p>'+feeRows(p);
+  if(c.miss)h+='<p class="note" style="margin-top:1rem">'+c.miss+' fee'+(c.miss>1?'s are':' is')+' not disclosed, so the real total may be higher. Ask the agent for these in writing before you pay.</p>';
+  if(p.h)h+='<h3 style="margin-top:1.2rem">Fee change</h3><p>'+p.h+'</p>';
+  h+='<h3 style="margin-top:1.2rem">What was checked</h3><ul>';for(var k in CHK)h+='<li>'+CHK[k]+': '+(p.v[k]?'checked':'not checked')+'</li>';
+  h+='</ul><p class="meta">This describes review steps only. It is not a guarantee about the property or the person.</p>';
+  h+='<h3 style="margin-top:1.2rem">Request an inspection</h3>'+inspForm(p.id)+'<p style="margin-top:1rem"><button data-rep="'+p.id+'">Report this listing</button></p>';
+  open(p.t+", "+p.area,h);wireInsp(p);
+  var rb=dlg.querySelector("[data-rep]");rb.onclick=function(){report(p.id)}}
+function inspForm(id){var d=new Date(Date.now()+864e5).toISOString().slice(0,10);
+  return '<form id="insp" novalidate><div style="display:grid;gap:.8rem"><div><label for="i-n">Your name</label><input id="i-n" autocomplete="name"></div><div><label for="i-p">Phone number</label><input id="i-p" inputmode="tel" autocomplete="tel" placeholder="08012345678" aria-describedby="i-ph"><p class="hint" id="i-ph">Nigerian mobile number, with 0 or +234.</p></div><div><label for="i-d">Preferred day</label><input id="i-d" type="date" min="'+d+'"></div><div><label for="i-t">Time</label><select id="i-t"><option value="">Choose a time</option><option>Morning (9am to 12pm)</option><option>Afternoon (12pm to 4pm)</option><option>Late afternoon (4pm to 6pm)</option></select></div></div><p style="margin-top:1rem"><button class="primary" type="submit">Send request</button></p></form>'}
+function bad(el,m){el.setAttribute("aria-invalid","true");var e=document.createElement("p");e.className="err";e.id=el.id+"-e";e.textContent=m;el.parentNode.appendChild(e);el.setAttribute("aria-describedby",((el.getAttribute("aria-describedby")||"")+" "+e.id).trim())}
+function clear(f){f.querySelectorAll(".err").forEach(function(e){e.remove()});f.querySelectorAll("[aria-invalid]").forEach(function(e){e.removeAttribute("aria-invalid")})}
+function wireInsp(p){$("#insp").addEventListener("submit",function(e){e.preventDefault();var f=this;clear(f);var n=$("#i-n"),ph=$("#i-p"),d=$("#i-d"),t=$("#i-t"),b=[];
+  if(!n.value.trim())b.push([n,"Enter your name."]);
+  if(!/^(\+234|0)[789][01]\d{8}$/.test(ph.value.replace(/[\s-]/g,"")))b.push([ph,"Enter a valid Nigerian mobile number."]);
+  if(!d.value||d.value<d.min)b.push([d,"Choose a day from tomorrow onward."]);
+  if(!t.value)b.push([t,"Choose a time."]);
+  if(b.length){b.forEach(function(x){bad(x[0],x[1])});b[0][0].focus();return}
+  f.innerHTML='<div class="note" role="status" tabindex="-1" id="ok"><strong>Request sent.</strong> '+p.ag+' will confirm '+dt(d.value)+', '+t.value.toLowerCase()+'. Status: Requested. You will see Confirmed or a new time here. Do not pay anything before the viewing.</div>';$("#ok").focus()})}
+function compare(){var P=cmp.map(function(id){return L.filter(function(x){return x.id===id})[0]});
+  var h='<div class="scroll"><table><thead><tr><th scope="col">&nbsp;</th>'+P.map(function(p){return'<th scope="col">'+p.t+', '+p.area+'</th>'}).join("")+'</tr></thead><tbody>';
+  function row(l,fn){h+='<tr><th scope="row">'+l+'</th>'+P.map(function(p){return'<td>'+fn(p)+'</td>'}).join("")+'</tr>'}
+  row("Rent",function(p){return N(p.rent)});row("Disclosed total",function(p){return'<strong>'+N(total(p).t)+'</strong>'});
+  row("Fees not disclosed",function(p){return total(p).miss});row("Fees under review",function(p){return total(p).rev});
+  row("Bedrooms / baths",function(p){return p.bd+" / "+p.ba});row("Checks",function(p){return level(p)});row("Fees updated",function(p){return dt(p.upd)});
+  open("Compare homes",h+'</tbody></table></div><p class="meta">A lower total with more undisclosed fees may cost more in the end.</p>')}
+
+function report(id){var o='<option value="">Choose one</option>'+L.map(function(p){return'<option value="'+p.id+'"'+(p.id===id?' selected':'')+'>'+p.t+', '+p.area+'</option>'}).join("")+'<option value="0">Something else</option>';
+  var types=["Fake listing","Suspected fake agent","Undisclosed or changed fee","Property unavailable","Pressure to pay","Payment requested before inspection","Misleading information","Harassment","Other"];
+  open("Make a report",'<form id="rf" novalidate><div style="display:grid;gap:.9rem"><div><label for="r-t">What happened?</label><select id="r-t"><option value="">Choose one</option>'+types.map(function(t){return'<option>'+t+'</option>'}).join("")+'</select></div><div><label for="r-l">Which listing?</label><select id="r-l">'+o+'</select></div><div><label for="r-d">Tell us more</label><textarea id="r-d" rows="5" aria-describedby="r-dh"></textarea><p class="hint" id="r-dh">Stick to what you saw or were told. At least 20 characters.</p></div><div><label for="r-f">Evidence (optional)</label><input id="r-f" type="file" multiple accept="image/*,.pdf,.txt"><p class="hint">Screenshots, receipts, chat exports or documents.</p></div></div><p style="margin-top:1rem"><button class="primary" type="submit">Submit report</button></p></form>');
+  $("#rf").addEventListener("submit",function(e){e.preventDefault();var f=this;clear(f);var t=$("#r-t"),l=$("#r-l"),d=$("#r-d"),b=[];
+    if(!t.value)b.push([t,"Choose what happened."]);if(!l.value)b.push([l,"Choose a listing, or Something else."]);if(d.value.trim().length<20)b.push([d,"Add a little more detail (20 characters or more)."]);
+    if(b.length){b.forEach(function(x){bad(x[0],x[1])});b[0][0].focus();return}
+    var n=$("#r-f").files.length,ref="ILV-"+(1000+(++reports)*7+Math.floor(Math.random()*5));
+    f.innerHTML='<div class="note" role="status" tabindex="-1" id="ok"><strong>Report submitted.</strong><br>Reference '+ref+'. Stage: Submitted → Received. '+(n?n+' file'+(n>1?'s':'')+' attached. ':'')+'We may ask for more information. This does not mean the listing or person has been judged.</div>';$("#ok").focus()})}
+$("#open-report").onclick=function(){report(0)};
+tray();render();
+})();
+</script>
+</body>
+</html>
